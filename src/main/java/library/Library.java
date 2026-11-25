@@ -55,6 +55,16 @@ public class Library {
         return loan;
     }
 
+    public List<Book> searchByTitle(String keyword) {
+        List<Book> result = new ArrayList<>();
+        String lower = keyword.toLowerCase();
+        for (Book book : books.values()) {
+            if (book.getTitle().toLowerCase().contains(lower)) {
+                result.add(book);
+            }
+        }
+        return result;
+    }
     public Loan returnCopy(String inventoryNumber, LocalDate today) {
         Copy copy = copies.get(inventoryNumber);
         if (copy == null) {
@@ -79,4 +89,5 @@ public class Library {
         }
         return count;
     }
+    
 }

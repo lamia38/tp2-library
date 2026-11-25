@@ -9,7 +9,7 @@ import java.time.LocalDate;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-
+import java.util.List;
 class LibraryTest {
     private static final String ISBN = "978-0-00-000001-1";
     private static final LocalDate DAY = LocalDate.of(2026, 10, 1);
@@ -89,4 +89,15 @@ class LibraryTest {
     void booksAreEqualWhenIsbnsAreEqual() {
         assertEquals(new Book(ISBN, "A", 2000), new Book(ISBN, "B", 2001));
     }
+    @Test
+    void searchByTitleIgnoresCase() {
+        List<Book> found = library.searchByTitle("software");
+        assertEquals(1, found.size());
+        assertEquals(ISBN, found.get(0).getIsbn());
+    }
+
+    @Test
+    void searchByTitleReturnsNothingWhenNoMatch() {
+        assertTrue(library.searchByTitle("cooking").isEmpty());
+    } 
 }
